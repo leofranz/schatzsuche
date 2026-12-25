@@ -1,6 +1,26 @@
 <html>
-    <video autoplay controls playsinline width="100%">
+    <!--<video autoplay controls playsinline width="100%">
       <source src="aufgabe1.webm" type="video/webm">
-    </video>
-    Aufgabe 1
+    </video>-->
+    <h1>>Aufgabe 1</h1
+
+    <video id="video_background"
+        poster="images/dmm_background.jpg"
+        controls
+        preload="auto"
+    >
+  <source src="aufgabe1.webm" type="video/webm">
+</video>
+
+<script>
+  const video = document.getElementById('video_background');
+
+  // Auf "canplay" warten, um sicherzustellen, dass das Video geladen ist
+  video.addEventListener('canplay', () => {
+    setTimeout(() => {
+      video.play();
+    }, 3000); // 5000 ms = 5 Sekunden Verzögerung
+  });
+</script>
+
 </html>
