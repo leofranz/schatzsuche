@@ -1,276 +1,82 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Rätsel - Aufgabe 1</title>
-    <style>
-        /* Grundlayout optimiert für Tablets */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            -webkit-tap-highlight-color: transparent; /* Entfernt blaues Aufblitzen beim Tippen auf Tablets */
-        }
-
-        body {
-            background-color: #1e293b;
-            color: #f8fafc;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            background-color: #334155;
-            max-width: 750px;
-            width: 100%;
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            text-align: center;
-        }
-
-        /* Bild & Play-Overlay */
-        .media-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 600px;
-            margin: 0 auto 25px auto;
-            border-radius: 15px;
-            overflow: hidden;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-        }
-
-        .media-wrapper img {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 0.2s ease, filter 0.2s ease;
-        }
-
-        .media-wrapper:active img {
-            transform: scale(0.98);
-        }
-
-        .play-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.35);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: background 0.3s ease;
-        }
-
-        .play-button {
-            width: 90px;
-            height: 90px;
-            background-color: rgba(255, 255, 255, 0.9);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-            transition: transform 0.2s ease;
-        }
-
-        .media-wrapper:hover .play-button {
-            transform: scale(1.08);
-        }
-
-        /* Play-Dreieck */
-        .play-icon {
-            width: 0;
-            height: 0;
-            border-top: 20px solid transparent;
-            border-bottom: 20px solid transparent;
-            border-left: 34px solid #0f172a;
-            margin-left: 8px;
-        }
-
-        /* Pause-Balken (wird aktiv, wenn Audio läuft) */
-        .pause-icon {
-            display: none;
-            width: 28px;
-            height: 36px;
-            border-left: 10px solid #0f172a;
-            border-right: 10px solid #0f172a;
-        }
-
-        /* Frage & Antworten */
-        h1 {
-            font-size: 1.6rem;
-            margin-bottom: 20px;
-            color: #f1f5f9;
-        }
-
-        .answers-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        /* Auf kleineren Bildschirmen untereinander */
-        @media (max-width: 550px) {
-            .answers-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .answer-btn {
-            background-color: #475569;
-            color: white;
-            border: 2px solid #64748b;
-            border-radius: 12px;
-            padding: 18px 15px;
-            font-size: 1.15rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .answer-btn:active {
-            transform: scale(0.97);
-        }
-
-        .answer-btn.wrong {
-            background-color: #991b1b;
-            border-color: #ef4444;
-            animation: shake 0.4s ease;
-        }
-
-        .answer-btn.correct {
-            background-color: #166534;
-            border-color: #22c55e;
-        }
-
-        /* Ergebnis-Box */
-        .feedback {
-            display: none;
-            margin-top: 20px;
-            padding: 20px;
-            border-radius: 12px;
-            font-size: 1.25rem;
-            font-weight: bold;
-            line-height: 1.5;
-        }
-
-        .feedback.success {
-            display: block;
-            background-color: #14532d;
-            border: 2px solid #22c55e;
-            color: #dcfce7;
-        }
-
-        .feedback.error {
-            display: block;
-            background-color: #7f1d1d;
-            border: 2px solid #ef4444;
-            color: #fee2e2;
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-8px); }
-            75% { transform: translateX(8px); }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Meeresrätsel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eaf5f8;font-family:Arial,sans-serif;color:#173b50}
+main{max-width:760px;margin:auto;padding:24px 18px 50px}
+h1{text-align:center;font-size:clamp(28px,5vw,42px);margin:12px 0 25px}
+.player{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#176c91,#073c61);aspect-ratio:16/9;display:grid;place-items:center}
+.player img{position:absolute;width:100%;height:100%;object-fit:cover}
+.play{position:relative;z-index:1;border:0;border-radius:50%;width:94px;height:94px;background:#fff;color:#08688b;font-size:40px;cursor:pointer;box-shadow:0 5px 25px #0005}
+.play:focus-visible,.answer:focus-visible{outline:4px solid #ffbf47;outline-offset:4px}
+.fallback{position:absolute;color:white;font-size:clamp(22px,5vw,36px);font-weight:bold;text-align:center}
+.question{background:white;border-radius:20px;padding:26px;margin-top:24px;box-shadow:0 5px 20px #173b5012}
+h2{font-size:clamp(23px,4vw,30px);margin:0 0 24px;text-align:center}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.answer{background:#eaf4f9;border:2px solid #c9e2ed;border-radius:14px;min-height:75px;padding:12px;font-size:19px;color:#173b50;font-weight:bold;cursor:pointer}
+.answer:hover{background:#d4edf7}
+.answer.correct{background:#d8f4e3;border-color:#24834c}
+.answer.wrong{background:#ffe6e6;border-color:#cb4a4a}
+#feedback{margin-top:20px;text-align:center;font-size:21px;font-weight:bold;line-height:1.5}
+.success{color:#187340;background:#e2f7e9;padding:20px;border-radius:14px}
+.error{color:#a52d2d}
+@media(max-width:520px){.answers{grid-template-columns:1fr}.question{padding:20px}.answer{min-height:65px}}
+</style>
 </head>
 <body>
-
-    <div class="container">
-        <!-- Bild mit Play-Button -->
-        <div class="media-wrapper" id="audioTrigger">
-            <img src="aufgabe1.jpg" alt="Hinweisbild Aufgabe 1">
-            <div class="play-overlay">
-                <div class="play-button">
-                    <div class="play-icon" id="playIcon"></div>
-                    <div class="pause-icon" id="pauseIcon"></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Versteckter Audio-Player -->
-        <audio id="audioPlayer" src="aufgabe1.webm"></audio>
-
-        <!-- Frage -->
-        <h1>Welches Meer gibt es nicht?</h1>
-
-        <!-- Antwortmöglichkeiten -->
-        <div class="answers-grid">
-            <button class="answer-btn" onclick="checkAnswer(this, false)">Das Mittelmeer</button>
-            <button class="answer-btn" onclick="checkAnswer(this, false)">Den Indischen Ozean</button>
-            <button class="answer-btn" onclick="checkAnswer(this, false)">Die Nordsee</button>
-            <button class="answer-btn" onclick="checkAnswer(this, true)">Das Graue Meer</button>
-        </div>
-
-        <!-- Hinweistext -->
-        <div id="feedbackBox" class="feedback"></div>
-    </div>
-
-    <script>
-        const audioTrigger = document.getElementById('audioTrigger');
-        const audioPlayer = document.getElementById('audioPlayer');
-        const playIcon = document.getElementById('playIcon');
-        const pauseIcon = document.getElementById('pauseIcon');
-        const feedbackBox = document.getElementById('feedbackBox');
-
-        // Audio abspielen / pausieren beim Klick aufs Bild
-        // Audio abspielen / pausieren beim Klick aufs Bild
-        audioTrigger.addEventListener('click', () => {
-            if (audioPlayer.paused) {
-                audioPlayer.play()
-                    .then(() => {
-                        playIcon.style.display = 'none';
-                        pauseIcon.style.display = 'block';
-                    })
-                    .catch((error) => {
-                        // Zeigt den genauen Grund an, falls das Tablet blockiert
-                        alert("Audio konnte nicht abgespielt werden: " + error.message);
-                    });
-            } else {
-                audioPlayer.pause();
-                playIcon.style.display = 'block';
-                pauseIcon.style.display = 'none';
-            }
-        });
-
-
-        // Icon zurücksetzen, wenn Audio zu Ende ist
-        audioPlayer.addEventListener('ended', () => {
-            playIcon.style.display = 'block';
-            pauseIcon.style.display = 'none';
-        });
-
-        // Antwort überprüfen
-        function checkAnswer(button, isCorrect) {
-            // Vorherige Fehlermarkierungen zurücksetzen
-            const allButtons = document.querySelectorAll('.answer-btn');
-            allButtons.forEach(btn => btn.classList.remove('wrong'));
-
-            if (isCorrect) {
-                button.classList.add('correct');
-                feedbackBox.className = 'feedback success';
-                feedbackBox.innerText = 'Gratuliere, die Antwort ist richtig, der nächste Hinweis ist in einem Schuh versteckt.';
-                
-                // Buttons nach richtiger Antwort deaktivieren
-                allButtons.forEach(btn => btn.disabled = true);
-            } else {
-                button.classList.add('wrong');
-                feedbackBox.className = 'feedback error';
-                feedbackBox.innerText = 'Leider falsch! Hör dir das Audio noch einmal genau an und versuche es erneut.';
-            }
-        }
-    </script>
-
+<main>
+<h1>🌊 Das Meeresrätsel</h1>
+<div class="player">
+<div class="fallback" id="fallback">🎧 Höre genau zu!</div>
+<img src="aufgabe1.jpg" alt="Bild zum Audio-Rätsel" id="cover" onerror="this.style.display='none'">
+<button class="play" id="play" type="button" aria-label="Audio abspielen">▶</button>
+</div>
+<audio id="audio" preload="none">
+<source src="aufgabe1.webm" type="audio/webm">
+</audio>
+<section class="question">
+<h2>Welches Meer gibt es nicht?</h2>
+<div class="answers">
+<button class="answer" type="button">Das Mittelmeer</button>
+<button class="answer" type="button">Den Indischen Ozean</button>
+<button class="answer" type="button">Die Nordsee</button>
+<button class="answer" type="button">Das Graue Meer</button>
+</div>
+<div id="feedback" role="status" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const audio=document.getElementById('audio');
+const play=document.getElementById('play');
+const feedback=document.getElementById('feedback');
+play.addEventListener('click',async()=>{
+ if(!audio.paused){audio.pause();return;}
+ try{await audio.play()}catch(e){
+ feedback.className='error';
+ feedback.textContent='Audio konnte nicht abgespielt werden. Bitte prüfe die Datei aufgabe1.webm.';
+ }
+});
+audio.addEventListener('play',()=>{play.textContent='Ⅱ';play.setAttribute('aria-label','Audio pausieren')});
+audio.addEventListener('pause',()=>{play.textContent='▶';play.setAttribute('aria-label','Audio abspielen')});
+audio.addEventListener('ended',()=>{play.textContent='▶'});
+document.querySelectorAll('.answer').forEach(button=>{
+ button.addEventListener('click',()=>{
+ document.querySelectorAll('.answer').forEach(b=>b.classList.remove('correct','wrong'));
+ if(button.textContent.trim()==='Das Graue Meer'){
+ button.classList.add('correct');
+ feedback.className='success';
+ feedback.textContent='🎉 Gratuliere, die Antwort ist richtig, der nächste Hinweis ist in einem Schuh versteckt.';
+ }else{
+ button.classList.add('wrong');
+ feedback.className='error';
+ feedback.textContent='Leider falsch! Versuche es noch einmal.';
+ }
+ });
+});
+</script>
 </body>
 </html>
