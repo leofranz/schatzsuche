@@ -1,26 +1,268 @@
-<html>
-    <!--<video autoplay controls playsinline width="100%">
-      <source src="aufgabe1.webm" type="video/webm">
-    </video>-->
-    <h1>Aufgabe 1</h1>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rätsel - Aufgabe 1</title>
+    <style>
+        /* Grundlayout optimiert für Tablets */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent; /* Entfernt blaues Aufblitzen beim Tippen auf Tablets */
+        }
 
-    <video id="video_background"
-        poster="images/dmm_background.jpg"
-        controls
-        preload="auto"
-    >
-  <source src="aufgabe1.webm" type="video/webm">
-</video>
+        body {
+            background-color: #1e293b;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
 
-<script>
-  const video = document.getElementById('video_background');
+        .container {
+            background-color: #334155;
+            max-width: 750px;
+            width: 100%;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
 
-  // Auf "canplay" warten, um sicherzustellen, dass das Video geladen ist
-  video.addEventListener('canplay', () => {
-    setTimeout(() => {
-      video.play();
-    }, 3000); // 5000 ms = 5 Sekunden Verzögerung
-  });
-</script>
+        /* Bild & Play-Overlay */
+        .media-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 25px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
 
+        .media-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .media-wrapper:active img {
+            transform: scale(0.98);
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .play-button {
+            width: 90px;
+            height: 90px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease;
+        }
+
+        .media-wrapper:hover .play-button {
+            transform: scale(1.08);
+        }
+
+        /* Play-Dreieck */
+        .play-icon {
+            width: 0;
+            height: 0;
+            border-top: 20px solid transparent;
+            border-bottom: 20px solid transparent;
+            border-left: 34px solid #0f172a;
+            margin-left: 8px;
+        }
+
+        /* Pause-Balken (wird aktiv, wenn Audio läuft) */
+        .pause-icon {
+            display: none;
+            width: 28px;
+            height: 36px;
+            border-left: 10px solid #0f172a;
+            border-right: 10px solid #0f172a;
+        }
+
+        /* Frage & Antworten */
+        h1 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: #f1f5f9;
+        }
+
+        .answers-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* Auf kleineren Bildschirmen untereinander */
+        @media (max-width: 550px) {
+            .answers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .answer-btn {
+            background-color: #475569;
+            color: white;
+            border: 2px solid #64748b;
+            border-radius: 12px;
+            padding: 18px 15px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .answer-btn:active {
+            transform: scale(0.97);
+        }
+
+        .answer-btn.wrong {
+            background-color: #991b1b;
+            border-color: #ef4444;
+            animation: shake 0.4s ease;
+        }
+
+        .answer-btn.correct {
+            background-color: #166534;
+            border-color: #22c55e;
+        }
+
+        /* Ergebnis-Box */
+        .feedback {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .feedback.success {
+            display: block;
+            background-color: #14532d;
+            border: 2px solid #22c55e;
+            color: #dcfce7;
+        }
+
+        .feedback.error {
+            display: block;
+            background-color: #7f1d1d;
+            border: 2px solid #ef4444;
+            color: #fee2e2;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Bild mit Play-Button -->
+        <div class="media-wrapper" id="audioTrigger">
+            <img src="aufgabe1.jpg" alt="Hinweisbild Aufgabe 1">
+            <div class="play-overlay">
+                <div class="play-button">
+                    <div class="play-icon" id="playIcon"></div>
+                    <div class="pause-icon" id="pauseIcon"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Versteckter Audio-Player -->
+        <audio id="audioPlayer" src="aufgabe1.webm"></audio>
+
+        <!-- Frage -->
+        <h1>Welches Meer gibt es nicht?</h1>
+
+        <!-- Antwortmöglichkeiten -->
+        <div class="answers-grid">
+            <button class="answer-btn" onclick="checkAnswer(this, false)">Das Mittelmeer</button>
+            <button class="answer-btn" onclick="checkAnswer(this, false)">Den Indischen Ozean</button>
+            <button class="answer-btn" onclick="checkAnswer(this, false)">Die Nordsee</button>
+            <button class="answer-btn" onclick="checkAnswer(this, true)">Das Graue Meer</button>
+        </div>
+
+        <!-- Hinweistext -->
+        <div id="feedbackBox" class="feedback"></div>
+    </div>
+
+    <script>
+        const audioTrigger = document.getElementById('audioTrigger');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const playIcon = document.getElementById('playIcon');
+        const pauseIcon = document.getElementById('pauseIcon');
+        const feedbackBox = document.getElementById('feedbackBox');
+
+        // Audio abspielen / pausieren beim Klick aufs Bild
+        audioTrigger.addEventListener('click', () => {
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                playIcon.style.display = 'none';
+                pauseIcon.style.display = 'block';
+            } else {
+                audioPlayer.pause();
+                playIcon.style.display = 'block';
+                pauseIcon.style.display = 'none';
+            }
+        });
+
+        // Icon zurücksetzen, wenn Audio zu Ende ist
+        audioPlayer.addEventListener('ended', () => {
+            playIcon.style.display = 'block';
+            pauseIcon.style.display = 'none';
+        });
+
+        // Antwort überprüfen
+        function checkAnswer(button, isCorrect) {
+            // Vorherige Fehlermarkierungen zurücksetzen
+            const allButtons = document.querySelectorAll('.answer-btn');
+            allButtons.forEach(btn => btn.classList.remove('wrong'));
+
+            if (isCorrect) {
+                button.classList.add('correct');
+                feedbackBox.className = 'feedback success';
+                feedbackBox.innerText = 'Gratuliere, die Antwort ist richtig, der nächste Hinweis ist in einem Schuh versteckt.';
+                
+                // Buttons nach richtiger Antwort deaktivieren
+                allButtons.forEach(btn => btn.disabled = true);
+            } else {
+                button.classList.add('wrong');
+                feedbackBox.className = 'feedback error';
+                feedbackBox.innerText = 'Leider falsch! Hör dir das Audio noch einmal genau an und versuche es erneut.';
+            }
+        }
+    </script>
+
+</body>
 </html>
