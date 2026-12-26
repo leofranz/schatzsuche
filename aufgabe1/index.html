@@ -225,17 +225,25 @@
         const feedbackBox = document.getElementById('feedbackBox');
 
         // Audio abspielen / pausieren beim Klick aufs Bild
+        // Audio abspielen / pausieren beim Klick aufs Bild
         audioTrigger.addEventListener('click', () => {
             if (audioPlayer.paused) {
-                audioPlayer.play();
-                playIcon.style.display = 'none';
-                pauseIcon.style.display = 'block';
+                audioPlayer.play()
+                    .then(() => {
+                        playIcon.style.display = 'none';
+                        pauseIcon.style.display = 'block';
+                    })
+                    .catch((error) => {
+                        // Zeigt den genauen Grund an, falls das Tablet blockiert
+                        alert("Audio konnte nicht abgespielt werden: " + error.message);
+                    });
             } else {
                 audioPlayer.pause();
                 playIcon.style.display = 'block';
                 pauseIcon.style.display = 'none';
             }
         });
+
 
         // Icon zurücksetzen, wenn Audio zu Ende ist
         audioPlayer.addEventListener('ended', () => {
